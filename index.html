@@ -2,155 +2,161 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f7f5">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f5f2">
+<meta name="description" content="Calcula el costo de un préstamo en pesos colombianos, compara tasas y conoce tus pagos mensuales.">
 <title>Simulador de préstamos</title>
 <style>
-:root{color-scheme:light;--bg:#f5f7f5;--paper:#fff;--ink:#142b28;--muted:#596e68;--line:#dce6e1;--primary:#176453;--accent:#d2f2e6;--gold:#e3af57;--radius:22px;--shadow:0 15px 42px rgba(20,43,40,.055)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;font-variant-numeric:tabular-nums}
-button,input{font:inherit}button{cursor:pointer}a{color:inherit}
-main{max-width:1080px;margin:auto;padding:45px 24px 36px}
-header{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
-h1{font-size:clamp(2.05rem,5vw,3.3rem);line-height:1.06;letter-spacing:-.065em;margin:0 0 12px}
-header p{margin:0;color:var(--muted);font-size:1rem;max-width:430px}
-.rate{flex-shrink:0;padding:14px 19px;border:1px solid var(--line);border-radius:16px;background:#fff}
-.rate strong{font-size:1.35rem;letter-spacing:-.04em;display:block}.rate span{font-size:.75rem;color:var(--muted)}
-.layout{display:grid;grid-template-columns:1fr 1.03fr;gap:18px;align-items:start}
-.panel{padding:26px;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
-h2{font-size:1.1rem;letter-spacing:-.025em;margin:0 0 18px}
-.control{margin:0 0 24px}.labelrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
-label,.fieldlabel{font-size:.89rem;font-weight:650}.valuefield{display:flex;align-items:center;gap:5px;color:var(--primary);font-weight:750;white-space:nowrap;font-size:1.2rem}
-.valuefield input{width:117px;border:0;background:transparent;color:inherit;font-weight:750;text-align:right;outline:none;padding:6px 0}
-.valuefield input:focus-visible{outline:2px solid var(--primary);border-radius:5px}.termvalue{font-size:1.2rem;font-weight:750;color:var(--primary)}
-input[type=range]{display:block;width:100%;margin:14px 0 7px;height:26px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;--fill:0%}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:10px;background:linear-gradient(to right,var(--primary) 0,var(--primary) var(--fill),#dde7e2 var(--fill),#dde7e2 100%)}
-input[type=range]::-moz-range-track{height:6px;border-radius:10px;background:linear-gradient(to right,var(--primary) 0,var(--primary) var(--fill),#dde7e2 var(--fill),#dde7e2 100%)}
-input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:3px solid #fff;background:var(--primary);border-radius:50%;margin-top:-9px;box-shadow:0 1px 8px #14332b35}
-input[type=range]::-moz-range-thumb{width:19px;height:19px;border:3px solid #fff;background:var(--primary);border-radius:50%;box-shadow:0 1px 8px #14332b35}
-input[type=range]:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:8px}
-.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.76rem}
-.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.presets button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 11px;color:var(--muted);font-size:.77rem}
-.presets button:hover,.presets button.active{background:var(--accent);border-color:#abd9c7;color:var(--primary)}
-fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-size:.89rem;font-weight:650;margin-bottom:10px;padding:0}
-.choices{display:grid;gap:8px}.choice{position:relative;display:flex;gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:15px;cursor:pointer}
-.choice:has(input:checked){border-color:var(--primary);background:#f0faf6}.choice:focus-within{outline:2px solid var(--primary);outline-offset:2px}
-.choice input{accent-color:var(--primary);margin:4px 0 0;width:17px;height:17px;flex-shrink:0}.choice strong{display:block;font-size:.91rem;font-weight:700}.choice small{display:block;color:var(--muted);font-weight:400;font-size:.8rem;margin-top:3px}
-.result{background:#153b34;color:#fff;border:0;overflow:hidden;padding:26px}
-.result h2{color:#e0eee8;font-size:.96rem;margin:0 0 12px;font-weight:600}
-.monthly{font-size:clamp(2.35rem,5.2vw,3.5rem);letter-spacing:-.075em;font-weight:750;line-height:1.1;margin:0 0 8px;overflow-wrap:anywhere}
-.result .sub{color:#bed5ca;font-size:.86rem;margin:0;min-height:2.7em}
-.gridstats{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid #ffffff22;border-radius:16px;overflow:hidden;margin:20px 0;background:#ffffff15}
-.stat{background:#1e493f;padding:13px;min-width:0}.stat span{display:block;color:#c7dbd1;font-size:.75rem;margin-bottom:4px;font-weight:500}
-.stat strong{font-size:clamp(1.03rem,2vw,1.22rem);letter-spacing:-.025em;overflow-wrap:anywhere}
-.breakdown{border-top:1px solid #ffffff20;padding-top:16px;margin-top:20px}.bar{display:flex;height:12px;border-radius:7px;overflow:hidden;background:var(--gold);margin:11px 0}.principal{background:#9fdbc4;transition:width .15s ease}
-.key{display:flex;justify-content:space-between;gap:12px;font-size:.77rem;color:#dce9e3}.key span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:#9fdbc4;margin-right:5px}.key span:last-child:before{background:var(--gold)}
-.copy{width:100%;margin-top:22px;border:0;border-radius:12px;padding:11px 14px;background:#e0f7ec;color:#164839;font-weight:750;font-size:.88rem}.copy:hover{background:#fff}.copy:focus-visible,button:focus-visible{outline:3px solid #e3af57;outline-offset:3px}
-#copyStatus{font-size:.75rem;color:#c7dbd1;min-height:0;display:block;text-align:center}
-.schedule{margin-top:18px;padding:0;overflow:hidden}.schedule summary{cursor:pointer;padding:18px 24px;font-weight:700;display:flex;justify-content:space-between;align-items:center;list-style:none}.schedule summary::-webkit-details-marker{display:none}.schedule summary:after{content:"+";font-size:1.4rem;color:var(--primary)}.schedule[open] summary:after{content:"−"}.schedule summary:focus-visible{outline:2px solid var(--primary);outline-offset:-4px}
-.tablewrap{overflow-x:auto;padding:0 24px 20px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.82rem;text-align:right}th,td{padding:11px 7px;border-bottom:1px solid var(--line)}th{font-weight:650;font-size:.72rem;color:var(--muted)}th:first-child,td:first-child{text-align:left}tbody tr:last-child{font-weight:750;color:var(--primary);background:#f2f8f5}
-footer{font-size:.77rem;color:var(--muted);padding:16px 2px 0;max-width:860px}
-@media(max-width:720px){main{padding:24px 14px}header{align-items:flex-start;gap:9px;margin-bottom:18px;flex-wrap:wrap}header p{font-size:.9rem;max-width:100%}.rate{padding:6px 12px;display:flex;align-items:baseline;gap:8px}.rate strong{font-size:1rem}.rate span{font-size:.72rem}.layout{grid-template-columns:1fr;gap:12px}.panel,.result{padding:20px}.result{padding:22px}.control{margin-bottom:20px}.schedule{padding:0;margin-top:12px}.schedule summary{padding:15px 20px}.tablewrap{padding:0 12px 12px}.monthly{font-size:2.7rem}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{color-scheme:light;--bg:#f3f5f2;--paper:#fff;--ink:#142c28;--muted:#587069;--line:#e0e8e2;--primary:#12654f;--dark:#12382e;--mint:#a6e8ae;--soft:#eef8ef;--gold:#ffd270;--radius:24px;--shadow:0 14px 35px rgba(20,50,37,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,input{font:inherit}button{cursor:pointer}button,input,a,summary{-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d6a332;outline-offset:3px}button:disabled{cursor:default;opacity:.45}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15}button{color:inherit}.app{max-width:1160px;margin:auto;padding:38px 26px 44px}.top{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:26px}.top h1{font-size:clamp(2.2rem,5.8vw,3.65rem);letter-spacing:-.075em;font-weight:790;margin-bottom:9px}.top p{color:var(--muted);font-size:1rem}.rate{background:#e5f4e7;border:1px solid #cee4d2;border-radius:16px;padding:12px 17px;white-space:nowrap}.rate strong{font-size:1.38rem;display:block;line-height:1.2;color:var(--primary);letter-spacing:-.04em}.rate span{font-size:.76rem;color:#426457;display:block;margin-top:3px}
+.main-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--paper);border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);padding:26px}.panel h2{font-size:1.24rem;letter-spacing:-.035em;margin-bottom:24px}.group{margin-bottom:27px}.field-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.field-top label,.field-top .field-name,legend{font-size:.91rem;font-weight:700}.amount-field{display:flex;align-items:center;gap:3px;background:var(--soft);border-radius:12px;padding:8px 10px;color:var(--primary);font-weight:780;letter-spacing:-.03em;font-size:clamp(1.04rem,2.6vw,1.37rem);white-space:nowrap;min-width:0}.amount-field input{font-size:inherit;font-weight:inherit;letter-spacing:inherit;color:inherit;min-width:0;width:10.5ch;max-width:14ch;text-align:right;outline:none;border:0;background:transparent;padding:0}.amount-field input[aria-invalid=true]{color:#a12424}.amount-field:focus-within{outline:2px solid var(--primary);outline-offset:2px}.amount-field input:focus-visible{outline:none}.range-value{color:var(--primary);background:var(--soft);border-radius:12px;padding:8px 13px;font-size:1.19rem;font-weight:780;white-space:nowrap}.range{width:100%;height:32px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;margin:5px 0 0;--fill:0%}.range::-webkit-slider-runnable-track{height:8px;border-radius:10px;background:linear-gradient(90deg,var(--primary) var(--fill),#e1e9e3 var(--fill))}.range::-moz-range-track{height:8px;border-radius:10px;background:linear-gradient(90deg,var(--primary) var(--fill),#e1e9e3 var(--fill))}.range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:28px;height:28px;border:4px solid #fff;border-radius:50%;margin-top:-10px;background:var(--primary);box-shadow:0 1px 10px #184c4550}.range::-moz-range-thumb{width:21px;height:21px;border:4px solid #fff;border-radius:50%;background:var(--primary);box-shadow:0 1px 10px #184c4550}.range:focus-visible{border-radius:10px}.ends{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.76rem}.presets{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.preset{font-size:.78rem;font-weight:650;background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:99px;color:var(--muted)}.preset:hover,.preset.active{background:var(--soft);border-color:#92c7a7;color:var(--primary)}fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;margin-bottom:11px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{display:flex;flex-direction:column;gap:9px;position:relative;padding:13px;border:1.5px solid var(--line);border-radius:17px;cursor:pointer;transition:border-color .13s,background .13s;min-width:0}.choice:has(input:checked){border-color:var(--primary);background:#eff9ef}.choice:focus-within{outline:2px solid var(--primary);outline-offset:2px}.choice-top{display:flex;align-items:center;gap:8px}.choice input{margin:0;accent-color:var(--primary);width:17px;height:17px;flex-shrink:0}.choice strong{font-size:.88rem;line-height:1.2}.choice small{font-size:.78rem;color:var(--muted);font-weight:400;line-height:1.4}.field-error{font-size:.75rem;color:#a12424;display:none;margin-top:5px}
+.summary{background:var(--dark);color:white;border:0;position:relative;overflow:hidden;padding:26px;box-shadow:0 18px 45px #12382e20}.summary::before{content:"";z-index:0;position:absolute;pointer-events:none;width:280px;height:280px;border-radius:50%;top:-155px;right:-110px;background:#77d58a;opacity:.12;filter:blur(12px)}.summary>*{position:relative}.summary h2{font-size:.92rem;color:#c9e6d6;font-weight:650;letter-spacing:0;margin-bottom:10px}.big-number{font-size:clamp(2.5rem,5.1vw,4rem);font-weight:790;letter-spacing:-.075em;line-height:1.05;margin:0;color:#fff;overflow-wrap:anywhere}.note{font-size:.85rem;color:#d7eadd;min-height:2.6em;margin:8px 0 20px;max-width:38ch}.breakdown{display:grid;grid-template-columns:108px 1fr;gap:16px;align-items:center;padding:18px 0 16px;border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24}.donut{width:108px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--mint) 0 var(--share,90%),var(--gold) var(--share,90%) 100%);display:grid;place-items:center}.donut-inner{width:77px;aspect-ratio:1;border-radius:50%;background:var(--dark);display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center}.donut-inner b{font-size:1.08rem;letter-spacing:-.04em;line-height:1.1}.donut-inner span{font-size:.6rem;color:#c9e6d6;margin-top:3px}.legend{min-width:0;display:grid;gap:12px}.legend-row{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;min-width:0}.legend-label{font-size:.75rem;color:#c9e6d6;display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;display:inline-block;border-radius:3px;flex-shrink:0;background:var(--mint)}.dot.interest{background:var(--gold)}.legend-row strong{font-size:1.06rem;white-space:nowrap;letter-spacing:-.02em}.legend-row.interest strong{color:var(--gold)}.totals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.metric{min-width:0;background:#ffffff0c;border:1px solid #ffffff20;border-radius:15px;padding:12px}.metric span{color:#c9e6d6;font-size:.74rem;display:block;margin-bottom:4px}.metric strong{font-size:clamp(1.02rem,2.3vw,1.32rem);font-weight:760;letter-spacing:-.03em;overflow-wrap:anywhere}.buttons{display:flex;gap:8px;margin-top:17px}.button{border:0;border-radius:12px;padding:12px 14px;flex:1;font-weight:740;font-size:.83rem;line-height:1.4}.button-main{background:var(--mint);color:#15382c}.button-main:hover{background:#c9f4cc}.button-secondary{background:transparent;border:1px solid #ffffff48;color:#e4f5e8}.button-secondary:hover{background:#ffffff12}.status{margin:9px 0 0;min-height:0;color:#d7eadd;font-size:.77rem;text-align:center}.status:empty{display:none}
+.lower-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}.timeline h2{margin-bottom:6px}.timeline-sub{color:var(--muted);font-size:.84rem;margin-bottom:16px}.chart{height:112px;display:grid;grid-template-columns:repeat(var(--months,12),minmax(0,1fr));gap:clamp(2px,.6vw,6px);align-items:end;margin:0 0 6px;padding-bottom:5px;border-bottom:1px solid var(--line)}.chart-col{height:100%;display:flex;align-items:flex-end;justify-content:center;min-width:0;border:0;background:transparent;padding:0;border-radius:6px 6px 0 0;position:relative}.chart-col:not(.chosen):hover{background:#f1f7f1}.chart-col.chosen{background:#e6f2e9}.chart-col:focus-visible{outline:2px solid var(--primary)}.payment-bar{width:min(28px,80%);overflow:hidden;border-radius:4px 4px 1px 1px;display:flex;flex-direction:column;min-height:3px;justify-content:flex-end;pointer-events:none}.bar-interest{background:#e6b756;min-height:1px}.bar-principal{background:#52aa79}.date-line{display:flex;justify-content:space-between;font-size:.71rem;color:var(--muted);margin-bottom:14px}.chart-legend{display:flex;gap:14px;align-items:center;font-size:.72rem;color:var(--muted);margin-bottom:14px}.chart-legend .dot.cap{background:#52aa79}.chart-legend .dot.interest{background:#e6b756}.chart-legend span{display:flex;gap:5px;align-items:center}.month-detail{background:#f3f7f3;border:1px solid var(--line);border-radius:15px;padding:13px}.month-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.month-top b{font-size:.84rem}.month-nav{display:flex;gap:5px}.month-nav button{width:30px;height:30px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:9px;font-size:1.25rem;line-height:1;cursor:pointer}.month-payment{font-weight:790;font-size:1.58rem;letter-spacing:-.05em;margin:3px 0 9px}.month-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.month-metrics span{display:block;font-size:.69rem;color:var(--muted)}.month-metrics strong{font-size:.79rem;letter-spacing:-.02em;overflow-wrap:anywhere}.month-range{margin:6px 0 0}.compare{padding:0;overflow:hidden}.compare summary,.schedule summary{padding:21px 24px;font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;font-weight:740}.compare summary::-webkit-details-marker,.schedule summary::-webkit-details-marker{display:none}.compare summary::after,.schedule summary::after{content:"+";font-size:1.4rem;color:var(--primary);flex-shrink:0}.compare[open] summary::after,.schedule[open] summary::after{content:"−"}.compare summary:focus-visible,.schedule summary:focus-visible{outline-offset:-4px}.compare-body{padding:0 24px 23px}.compare-body p{color:var(--muted);font-size:.81rem;margin-bottom:14px}.compare-rate{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px}.compare-rate label{font-size:.82rem;font-weight:700}.compare-rate .numeric{display:flex;gap:2px;align-items:center;font-weight:770;color:var(--primary)}.numeric input{width:74px;min-width:0;text-align:right;padding:3px 4px;font-weight:770;border:0;background:#f1f7f1;color:var(--primary);border-radius:6px}.compare-result{padding:15px;margin-top:14px;background:var(--soft);border:1px solid #d7ead8;border-radius:15px}.compare-result span{color:var(--muted);font-size:.81rem}.compare-result strong{display:block;color:var(--primary);font-size:1.85rem;letter-spacing:-.055em;line-height:1.2;margin-top:3px}.compare-result.negative{background:#fff8ec;border-color:#f1dbb6}.compare-result.negative strong{color:#80521b}.compare-bars{margin-top:15px}.compare-bar{margin:12px 0}.compare-bar .row{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;font-weight:700}.compare-bar .row span{font-weight:550;color:var(--muted)}.compare-track{height:9px;background:#edf1ed;border-radius:20px;overflow:hidden;margin-top:5px}.compare-fill{height:100%;border-radius:20px;background:#52aa79;transition:width .15s}.compare-fill.other{background:#e6b756}.compare-month{font-size:.77rem;color:var(--muted);margin-top:13px}.schedule{padding:0;overflow:hidden;margin-top:18px}.tablewrap{overflow-x:auto;padding:0 24px 21px}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:.81rem}th,td{padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.72rem;font-weight:680}th:first-child,td:first-child{text-align:left}tbody tr:last-child{background:#eef8ef;font-weight:730;color:var(--primary)}footer{color:var(--muted);font-size:.72rem;margin:15px 2px 0;max-width:850px}.mobile-summary{display:none}
+@media(max-width:760px){.app{padding:23px 13px calc(92px + env(safe-area-inset-bottom))}.top{display:block;margin-bottom:17px}.top h1{font-size:clamp(2rem,7.4vw,3rem);margin-bottom:7px}.top p{font-size:.88rem}.rate{margin-top:12px;display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border-radius:11px}.rate strong{font-size:1rem}.rate span{font-size:.72rem;margin:0}.main-grid,.lower-grid{grid-template-columns:1fr;gap:12px}.panel{padding:19px;border-radius:20px}.panel h2{font-size:1.13rem;margin-bottom:18px}.group{margin-bottom:20px}.field-top{margin-bottom:5px}.choices{gap:7px}.choice{padding:11px 10px;gap:7px}.choice strong{font-size:.82rem}.choice small{font-size:.73rem}.presets{margin-top:8px;gap:5px}.preset{padding:6px 10px}.summary{padding:22px 19px}.summary h2{font-size:.91rem;margin-bottom:8px}.big-number{font-size:3rem}.note{min-height:auto;margin-bottom:18px}.breakdown{grid-template-columns:92px 1fr;gap:12px;padding:15px 0}.donut{width:92px}.donut-inner{width:65px}.donut-inner b{font-size:.96rem}.legend-row{gap:5px}.legend-row strong{font-size:.96rem}.legend-label{font-size:.72rem}.totals{gap:7px;margin-top:13px}.metric{padding:10px}.metric strong{font-size:1.1rem}.buttons{gap:6px}.button{padding:11px 7px;font-size:.8rem}.lower-grid{margin-top:12px}.timeline h2{margin-bottom:6px}.compare,.schedule{padding:0}.compare summary,.schedule summary{padding:17px 19px;font-size:.92rem}.compare-body{padding:0 19px 19px}.schedule{margin-top:12px}.tablewrap{padding:0 12px 12px}.mobile-summary{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -5px 24px #12382e12;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));transition:transform .18s,opacity .18s}.mobile-summary.hidden{transform:translateY(120%);opacity:0;pointer-events:none}.mobile-summary small{display:block;color:var(--muted);font-size:.7rem}.mobile-summary b{display:block;font-size:1.2rem;letter-spacing:-.035em}.mobile-summary button{border:0;background:var(--primary);color:#fff;padding:10px 13px;border-radius:10px;font-size:.8rem;font-weight:700;white-space:nowrap}}
+@media(max-width:360px){.app{padding-left:10px;padding-right:10px}.panel{padding:15px}.choices{grid-template-columns:1fr}.choice small{font-size:.76rem}.compare,.schedule{padding:0}.legend-row strong{font-size:.87rem}.legend-label{font-size:.67rem}.amount-field{font-size:1rem}.metric strong{font-size:.99rem}.month-metrics strong{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<header><div><h1>Simulador de préstamos</h1><p>Ajusta el monto y el plazo para saber cuánto pagarías.</p></div><div class="rate"><strong>0,7860%</strong><span>interés efectivo mensual</span></div></header>
-<section class="layout" aria-label="Simulador">
-<div class="panel">
+<main class="app">
+<header class="top"><div><h1>Simulador de préstamos</h1><p>Conoce cuánto pagarías antes de tomar una decisión.</p></div><div class="rate"><strong>0,7860%</strong><span>interés efectivo mensual</span></div></header>
+<section class="main-grid" aria-label="Simulador">
+<div class="panel controls">
 <h2>Configura tu préstamo</h2>
-<div class="control">
-<div class="labelrow"><label for="amount">Monto del préstamo</label><div class="valuefield"><span aria-hidden="true">$</span><input id="amountInput" inputmode="numeric" type="text" aria-label="Monto exacto del préstamo en pesos colombianos" value="5.000.000" autocomplete="off"></div></div>
-<input id="amount" type="range" min="100000" max="30000000" step="100000" value="5000000" aria-label="Monto del préstamo en pesos colombianos">
-<div class="ends"><span>$100.000</span><span>$30.000.000</span></div>
-<div class="presets" aria-label="Montos frecuentes"><button type="button" data-amount="1000000">$1 M</button><button type="button" data-amount="5000000">$5 M</button><button type="button" data-amount="10000000">$10 M</button><button type="button" data-amount="20000000">$20 M</button></div>
+<div class="group">
+<div class="field-top"><label for="amount">¿Cuánto necesitas?</label><div class="amount-field"><span aria-hidden="true">$</span><input id="amountInput" inputmode="numeric" type="text" aria-label="Monto exacto en pesos colombianos" aria-describedby="amountError" value="5.000.000" autocomplete="off"></div></div>
+<input class="range" id="amount" type="range" min="100000" max="30000000" step="100000" value="5000000" aria-label="Monto del préstamo">
+<div class="ends"><span>$100.000</span><span>$30.000.000 COP</span></div>
+<p class="field-error" id="amountError">Introduce un monto entre $100.000 y $30.000.000.</p>
+<div class="presets" aria-label="Montos frecuentes"><button class="preset" type="button" data-amount="1000000">$1 M</button><button class="preset" type="button" data-amount="5000000">$5 M</button><button class="preset" type="button" data-amount="10000000">$10 M</button><button class="preset" type="button" data-amount="20000000">$20 M</button><button class="preset" type="button" data-amount="30000000">$30 M</button></div>
 </div>
-<div class="control">
-<div class="labelrow"><label for="term">Plazo</label><output id="termValue" class="termvalue" for="term">12 meses</output></div>
-<input id="term" type="range" min="1" max="36" step="1" value="12" aria-label="Plazo en meses">
+<div class="group">
+<div class="field-top"><label for="term">¿En cuánto tiempo?</label><output class="range-value" id="termValue" for="term">12 meses</output></div>
+<input class="range" id="term" type="range" min="1" max="36" step="1" value="12" aria-label="Plazo en meses">
 <div class="ends"><span>1 mes</span><span>36 meses</span></div>
+<div class="presets" aria-label="Plazos frecuentes"><button type="button" class="preset" data-term="6">6 meses</button><button type="button" class="preset" data-term="12">12 meses</button><button type="button" class="preset" data-term="24">24 meses</button><button type="button" class="preset" data-term="36">36 meses</button></div>
 </div>
 <fieldset><legend>¿Cómo quieres pagar?</legend><div class="choices">
-<label class="choice"><input type="radio" name="mode" value="interest" checked><span><strong>Intereses mensuales</strong><small>Pagas los intereses cada mes y devuelves todo el capital en el último pago.</small></span></label>
-<label class="choice"><input type="radio" name="mode" value="fixed"><span><strong>Cuotas fijas mensuales</strong><small>Cada cuota incluye una parte del capital y los intereses.</small></span></label>
+<label class="choice"><span class="choice-top"><input type="radio" name="mode" value="interest" checked><strong>Intereses mensuales</strong></span><small>Pagas solo intereses cada mes y el capital completo al final.</small></label>
+<label class="choice"><span class="choice-top"><input type="radio" name="mode" value="fixed"><strong>Cuotas fijas</strong></span><small>Pagas capital e intereses en cada cuota mensual.</small></label>
 </div></fieldset>
 </div>
-<div class="panel result" aria-live="polite">
+<section class="panel summary" id="summary" tabindex="-1" aria-label="Resultados de tu préstamo">
 <h2 id="monthlyLabel">Intereses que pagas al mes</h2>
-<p class="monthly" id="monthly">$39.300</p><p class="sub" id="monthlyNote">El capital se devuelve al final del plazo.</p>
-<div class="gridstats">
-<div class="stat"><span>Capital prestado</span><strong id="capital">$5.000.000</strong></div>
-<div class="stat"><span>Intereses totales</span><strong id="interest">$471.600</strong></div>
-<div class="stat"><span>Último pago</span><strong id="last">$5.039.300</strong></div>
-<div class="stat"><span>Total a pagar</span><strong id="total">$5.471.600</strong></div>
-</div>
-<div class="breakdown"><div class="key"><span id="capitalPct">Capital · 91,4%</span><span id="interestPct">Intereses · 8,6%</span></div><div class="bar" role="img" id="bar" aria-label="Proporción de capital e intereses"><div class="principal" id="principal" style="width:91.4%"></div></div></div>
-<button id="copy" class="copy" type="button">Copiar simulación</button><span id="copyStatus" role="status"></span>
-</div>
+<p class="big-number" id="monthly" aria-live="polite">$39.300</p><p class="note" id="monthlyNote">Pagas el capital completo junto con los intereses del último mes.</p>
+<div class="breakdown"><div class="donut" id="donut" role="img" aria-label="Distribución del total a pagar"><div class="donut-inner"><b id="interestPct">8,6%</b><span>intereses</span></div></div><div class="legend">
+<div class="legend-row"><span class="legend-label"><i class="dot"></i>Capital prestado</span><strong id="capital">$5.000.000</strong></div>
+<div class="legend-row interest"><span class="legend-label"><i class="dot interest"></i>Intereses totales</span><strong id="interest">$471.600</strong></div>
+</div></div>
+<div class="totals"><div class="metric"><span>Último pago</span><strong id="last">$5.039.300</strong></div><div class="metric"><span>Total a pagar</span><strong id="total">$5.471.600</strong></div></div>
+<div class="buttons"><button class="button button-main" id="copy" type="button">Copiar resumen</button><button class="button button-secondary" id="share" type="button">Copiar enlace</button></div><p class="status" id="copyStatus" role="status"></p>
 </section>
-<details class="panel schedule"><summary>Ver detalle de pagos mes a mes</summary><div class="tablewrap"><table><thead><tr><th scope="col">Mes</th><th scope="col">Intereses</th><th scope="col">Capital</th><th scope="col">Pago total</th><th scope="col">Saldo</th></tr></thead><tbody id="rows"></tbody></table></div></details>
-<footer>Simulación informativa en pesos colombianos (COP). Tasa mensual fija del 0,7860% (aprox. 9,85% E.A.). Valores estimados, redondeados al peso; no incluye seguros, comisiones, mora ni impuestos. No constituye una oferta de crédito.</footer>
+</section>
+<section class="lower-grid">
+<div class="panel timeline">
+<h2>Así pagarás mes a mes</h2><p class="timeline-sub">Selecciona un mes para ver el detalle de su pago.</p>
+<div class="chart" id="chart" aria-label="Calendario visual de pagos"></div><div class="date-line"><span>Mes 1</span><span id="chartEnd">Mes 12</span></div>
+<div class="chart-legend"><span><i class="dot cap"></i>Capital</span><span><i class="dot interest"></i>Intereses</span></div>
+<div class="month-detail"><div class="month-top"><b id="selectedMonth">Mes 1 de 12</b><div class="month-nav"><button type="button" id="prevMonth" aria-label="Mes anterior">‹</button><button type="button" id="nextMonth" aria-label="Mes siguiente">›</button></div></div><div class="month-payment" id="monthPayment">$39.300</div><div class="month-metrics"><div><span>Intereses</span><strong id="monthInterest">$39.300</strong></div><div><span>Capital</span><strong id="monthCapital">$0</strong></div><div><span>Saldo restante</span><strong id="monthBalance">$5.000.000</strong></div></div><input class="range month-range" id="monthRange" type="range" min="1" max="12" step="1" value="1" aria-label="Seleccionar mes del calendario"></div>
+</div>
+<details class="panel compare" open><summary>Compara con otra tasa de interés</summary><div class="compare-body">
+<p>Compara con el mismo monto, plazo y modalidad. La tasa de 2,00% es un ejemplo; puedes cambiarla.</p>
+<div class="compare-rate"><label for="otherRate">Otra tasa efectiva mensual</label><div class="numeric"><input type="text" inputmode="decimal" id="otherRate" value="2,00" aria-describedby="compareError"><span>%</span></div></div><p class="field-error" id="compareError">Introduce una tasa mensual entre 0% y 10%.</p>
+<div class="compare-result" id="compareResult"><span id="savingLabel">Ahorrarías en intereses</span><strong id="savingAmount">$728.400</strong><span id="savingPercent"></span></div>
+<div class="compare-bars"><div class="compare-bar"><div class="row"><span>Este préstamo · 0,7860%</span><b id="ourCompareInterest"></b></div><div class="compare-track"><div class="compare-fill" id="ourCompareBar"></div></div></div><div class="compare-bar"><div class="row"><span id="otherCompareLabel">Otra opción · 2,00%</span><b id="otherCompareInterest"></b></div><div class="compare-track"><div class="compare-fill other" id="otherCompareBar"></div></div></div></div>
+<p class="compare-month" id="compareMonthly"></p>
+</div></details>
+</section>
+<details class="panel schedule"><summary>Ver tabla completa de amortización</summary><div class="tablewrap"><table><thead><tr><th scope="col">Mes</th><th scope="col">Intereses</th><th scope="col">Capital</th><th scope="col">Pago total</th><th scope="col">Saldo</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<footer>Simulación informativa en pesos colombianos. Tasa fija de 0,7860% efectivo mensual (aprox. 9,85% E.A.). Valores estimados, redondeados al peso. No incluye seguros, comisiones, mora ni impuestos. No constituye una oferta de crédito. La comparación supone el mismo monto, plazo, modalidad y ausencia de otros cargos.</footer>
 </main>
+<div id="sticky" class="mobile-summary"><div><small id="stickyLabel">Intereses mensuales</small><b id="stickyValue">$39.300</b></div><button type="button" id="showResults">Ver resultados</button></div>
 <script>
 'use strict';
 const RATE=0.007860, MIN=100000, MAX=30000000;
 const money=new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0,minimumFractionDigits:0});
 const integer=new Intl.NumberFormat('es-CO',{maximumFractionDigits:0});
 const percent=new Intl.NumberFormat('es-CO',{style:'percent',maximumFractionDigits:1,minimumFractionDigits:1});
-function calculate(capital,months,mode){
-  const rows=[]; let balance=capital, interestTotal=0;
-  const installment=mode==='interest'?capital*RATE:capital*RATE/(1-Math.pow(1+RATE,-months));
-  for(let month=1;month<=months;month++){
-    const interest=balance*RATE;
-    const principal=month===months?balance:mode==='interest'?0:Math.min(balance,installment-interest);
-    const payment=interest+principal;
-    balance=Math.max(0,balance-principal);
-    interestTotal+=interest;
-    rows.push({month,interest,principal,payment,balance});
-  }
-  return {capital,months,mode,monthly:installment,interest:interestTotal,total:capital+interestTotal,last:rows[rows.length-1].payment,rows};
+const rateLabel=new Intl.NumberFormat('es-CO',{minimumFractionDigits:2,maximumFractionDigits:4});
+function calculate(capital,months,mode,rate=RATE){
+ const rows=[];let balance=capital,interestTotal=0;
+ const installment=mode==='interest'?capital*rate:rate===0?capital/months:capital*rate/(1-Math.pow(1+rate,-months));
+ for(let month=1;month<=months;month++){
+  const interest=balance*rate;
+  const principal=month===months?balance:mode==='interest'?0:Math.min(balance,Math.max(0,installment-interest));
+  const payment=interest+principal;balance=Math.max(0,balance-principal);interestTotal+=interest;
+  rows.push({month,interest,principal,payment,balance});
+ }
+ return {capital,months,mode,rate,monthly:installment,interest:interestTotal,total:capital+interestTotal,last:rows[rows.length-1].payment,rows};
+}
+function compareLoans(base,otherRate){
+ const other=calculate(base.capital,base.months,base.mode,otherRate);
+ return {other,difference:other.interest-base.interest,monthlyDifference:other.monthly-base.monthly};
 }
 const $=id=>document.getElementById(id);
-const amount=$('amount'),amountInput=$('amountInput'),term=$('term');
-let selectedAmount=Number(amount.value), current;
-function setAmount(value){selectedAmount=Math.min(MAX,Math.max(MIN,Math.round(value)));amount.value=String(selectedAmount);amountInput.value=integer.format(selectedAmount);render()}
-function fill(slider){slider.style.setProperty('--fill',(100*(Number(slider.value)-Number(slider.min))/(Number(slider.max)-Number(slider.min)))+'%')}
+const amount=$('amount'),amountInput=$('amountInput'),term=$('term'),monthRange=$('monthRange');
+let selectedAmount=Number(amount.value),selectedMonth=1,current,comparisonRate=.02;
+function fill(slider){const min=Number(slider.min),max=Number(slider.max);slider.style.setProperty('--fill',(max===min?0:100*(Number(slider.value)-min)/(max-min))+'%')}
+function setAmount(value){selectedAmount=Math.min(MAX,Math.max(MIN,Math.round(value)));amount.value=String(selectedAmount);amountInput.value=integer.format(selectedAmount);amountInput.setAttribute('aria-invalid','false');$('amountError').style.display='none';render()}
+function monthText(months){return months+' '+(months===1?'mes':'meses')}
+function renderMonth(){
+ const row=current.rows[selectedMonth-1];$('selectedMonth').textContent='Mes '+row.month+' de '+current.months;$('monthPayment').textContent=money.format(row.payment);$('monthInterest').textContent=money.format(row.interest);$('monthCapital').textContent=money.format(row.principal);$('monthBalance').textContent=money.format(row.balance);
+ $('prevMonth').disabled=selectedMonth===1;$('nextMonth').disabled=selectedMonth===current.months;monthRange.max=String(current.months);monthRange.value=String(selectedMonth);monthRange.disabled=current.months===1;monthRange.setAttribute('aria-valuetext','Mes '+selectedMonth);fill(monthRange);
+ $('chart').querySelectorAll('button').forEach(b=>{let active=Number(b.dataset.month)===selectedMonth;b.classList.toggle('chosen',active);b.setAttribute('aria-pressed',String(active))})
+}
+function setMonth(n){selectedMonth=Math.max(1,Math.min(current.months,n));renderMonth()}
+function renderChart(){
+ const max=Math.max(...current.rows.map(r=>r.payment),1);$('chart').style.setProperty('--months',current.months);
+ $('chart').innerHTML=current.rows.map(r=>{const height=Math.max(3,100*r.payment/max);const share=r.payment>0?100*r.interest/r.payment:0;return '<button type="button" class="chart-col" data-month="'+r.month+'" aria-label="Mes '+r.month+', pago '+money.format(r.payment)+'" title="Mes '+r.month+': '+money.format(r.payment)+'"><span class="payment-bar" style="height:'+height+'%"><span class="bar-interest" style="height:'+share+'%;'+(r.interest===0?'min-height:0;':'')+'"></span><span class="bar-principal" style="height:'+(100-share)+'%"></span></span></button>'}).join('');
+ $('chartEnd').textContent='Mes '+current.months;selectedMonth=Math.min(selectedMonth,current.months);renderMonth()
+}
+function renderCompare(){
+ const {other,difference,monthlyDifference}=compareLoans(current,comparisonRate);
+ const saves=difference>=0,abs=Math.abs(difference),max=Math.max(current.interest,other.interest,1);
+ $('compareResult').classList.toggle('negative',!saves);$('savingLabel').textContent=saves?'Ahorrarías en intereses':'Pagarías intereses adicionales';$('savingAmount').textContent=money.format(abs);
+ $('savingPercent').textContent=other.interest>0&&saves?percent.format(abs/other.interest)+' menos frente a la otra opción':!saves?'Este préstamo tiene intereses más altos.':'Las dos opciones tienen el mismo costo de intereses.';
+ $('ourCompareInterest').textContent=money.format(current.interest);$('otherCompareInterest').textContent=money.format(other.interest);$('ourCompareBar').style.width=100*current.interest/max+'%';$('otherCompareBar').style.width=100*other.interest/max+'%';$('otherCompareLabel').textContent='Otra opción · '+rateLabel.format(comparisonRate*100)+'%';
+ $('compareMonthly').textContent='Diferencia en '+(current.mode==='interest'?'intereses mensuales':'cuota mensual')+': '+money.format(Math.abs(monthlyDifference))+(monthlyDifference>=0?' menos.':' más.');
+}
 function render(){
-  const months=Number(term.value),mode=document.querySelector('input[name="mode"]:checked').value;
-  current=calculate(selectedAmount,months,mode);
-  $('termValue').textContent=months+' '+(months===1?'mes':'meses');
-  $('monthlyLabel').textContent=mode==='interest'?'Intereses que pagas al mes':'Cuota mensual fija';
-  $('monthly').textContent=money.format(current.monthly);
-  $('monthlyNote').textContent=mode==='interest'?'En el último mes pagas también el capital completo.':'Cada mes reduces el saldo pendiente del préstamo.';
-  for(const [id,value] of Object.entries({capital:current.capital,interest:current.interest,last:current.last,total:current.total})){$(id).textContent=money.format(value)}
-  const capitalShare=current.capital/current.total;
-  $('principal').style.width=Math.max(0,Math.min(100,capitalShare*100))+'%';
-  $('capitalPct').textContent='Capital · '+percent.format(capitalShare);
-  $('interestPct').textContent='Intereses · '+percent.format(1-capitalShare);
-  $('bar').setAttribute('aria-label','Capital '+percent.format(capitalShare)+', intereses '+percent.format(1-capitalShare));
-  $('rows').innerHTML=current.rows.map(row=>'<tr><td>'+row.month+'</td>'+[row.interest,row.principal,row.payment,row.balance].map(v=>'<td>'+money.format(v)+'</td>').join('')+'</tr>').join('');
-  amount.setAttribute('aria-valuetext',money.format(selectedAmount));term.setAttribute('aria-valuetext',$('termValue').textContent);
-  fill(amount);fill(term);
-  document.querySelectorAll('[data-amount]').forEach(btn=>{const active=Number(btn.dataset.amount)===selectedAmount;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});
-  $('copyStatus').textContent='';
+ const months=Number(term.value),mode=document.querySelector('input[name="mode"]:checked').value;current=calculate(selectedAmount,months,mode);
+ $('termValue').textContent=monthText(months);$('monthlyLabel').textContent=mode==='interest'?'Intereses que pagas al mes':'Cuota mensual fija';$('monthly').textContent=money.format(current.monthly);
+ $('monthlyNote').textContent=mode==='interest'?(months===1?'En el único pago devuelves también el capital.':'Pagas el capital completo junto con los intereses del último mes.'):'Cada cuota incluye intereses y reduce el capital pendiente.';
+ for(const [id,val] of Object.entries({capital:current.capital,interest:current.interest,last:current.last,total:current.total}))$(id).textContent=money.format(val);
+ const interestShare=current.interest/current.total,capitalShare=1-interestShare;
+ $('donut').style.setProperty('--share',100*capitalShare+'%');$('donut').setAttribute('aria-label','Capital '+percent.format(capitalShare)+', intereses '+percent.format(interestShare));$('interestPct').textContent=percent.format(interestShare);
+ $('stickyLabel').textContent=mode==='interest'?'Intereses mensuales':'Cuota mensual';$('stickyValue').textContent=money.format(current.monthly);
+ $('rows').innerHTML=current.rows.map(r=>'<tr><td>'+r.month+'</td>'+[r.interest,r.principal,r.payment,r.balance].map(v=>'<td>'+money.format(v)+'</td>').join('')+'</tr>').join('');
+ amount.setAttribute('aria-valuetext',money.format(selectedAmount));term.setAttribute('aria-valuetext',monthText(months));fill(amount);fill(term);
+ document.querySelectorAll('[data-amount],[data-term]').forEach(b=>{const active=b.dataset.amount?Number(b.dataset.amount)===selectedAmount:Number(b.dataset.term)===months;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+ $('copyStatus').textContent='';renderChart();renderCompare();
+}
+function shareUrl(){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('monto',String(current.capital));url.searchParams.set('meses',String(current.months));url.searchParams.set('pago',current.mode==='interest'?'intereses':'cuotas');return url.toString()}
+async function copyText(text,success){
+ try{await navigator.clipboard.writeText(text);$('copyStatus').textContent=success}
+ catch{try{const a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();$('copyStatus').textContent=ok?success:'No se pudo copiar. Revisa los permisos del navegador.'}catch{$('copyStatus').textContent='No se pudo copiar. Revisa los permisos del navegador.'}}
 }
 amount.addEventListener('input',()=>setAmount(Number(amount.value)));
-term.addEventListener('input',render);
-amountInput.addEventListener('input',()=>{
-  const digits=amountInput.value.replace(/\D/g,'');
-  if(digits.length){const value=Number(digits);amountInput.value=integer.format(value);if(value>=MIN&&value<=MAX){selectedAmount=value;amount.value=String(value);render()}}
-});
-amountInput.addEventListener('blur',()=>{const digits=amountInput.value.replace(/\D/g,'');setAmount(digits?Number(digits):selectedAmount)});
+term.addEventListener('input',()=>{selectedMonth=1;render()});
+amountInput.addEventListener('input',()=>{const digits=amountInput.value.replace(/\D/g,'');if(digits){const value=Number(digits);amountInput.value=integer.format(value);const valid=value>=MIN&&value<=MAX;amountInput.setAttribute('aria-invalid',String(!valid));$('amountError').style.display=valid?'none':'block';if(valid){selectedAmount=value;amount.value=String(value);render()}}else{amountInput.value='';amountInput.setAttribute('aria-invalid','true');$('amountError').style.display='block'}});
+amountInput.addEventListener('blur',()=>{const d=amountInput.value.replace(/\D/g,'');setAmount(d?Number(d):selectedAmount)});
 amountInput.addEventListener('keydown',e=>{if(e.key==='Enter')amountInput.blur()});
-document.querySelectorAll('[data-amount]').forEach(btn=>btn.addEventListener('click',()=>setAmount(Number(btn.dataset.amount))));
-document.querySelectorAll('input[name="mode"]').forEach(radio=>radio.addEventListener('change',render));
-$('copy').addEventListener('click',async()=>{
-  const text=['Simulación de préstamo (COP)','Monto: '+money.format(current.capital),'Plazo: '+current.months+' meses','Tasa: 0,7860% E.M.','Modalidad: '+(current.mode==='interest'?'Intereses mensuales y capital al final':'Cuotas fijas'),(current.mode==='interest'?'Interés mensual: ':'Cuota mensual: ')+money.format(current.monthly),'Último pago: '+money.format(current.last),'Intereses totales: '+money.format(current.interest),'Total a pagar: '+money.format(current.total),'Simulación informativa, sin cargos adicionales.'].join('\n');
-  try{await navigator.clipboard.writeText(text);$('copyStatus').textContent='Simulación copiada.'}
-  catch{const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();const copied=document.execCommand('copy');area.remove();$('copyStatus').textContent=copied?'Simulación copiada.':'No se pudo copiar; revisa los permisos de tu navegador.'}
-});
+document.querySelectorAll('[data-amount]').forEach(b=>b.addEventListener('click',()=>setAmount(Number(b.dataset.amount))));
+document.querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',()=>{term.value=b.dataset.term;selectedMonth=1;render()}));
+document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener('change',()=>{selectedMonth=1;render()}));
+$('chart').addEventListener('click',e=>{const b=e.target.closest('button[data-month]');if(b)setMonth(Number(b.dataset.month))});
+monthRange.addEventListener('input',()=>setMonth(Number(monthRange.value)));$('prevMonth').addEventListener('click',()=>setMonth(selectedMonth-1));$('nextMonth').addEventListener('click',()=>setMonth(selectedMonth+1));
+$('otherRate').addEventListener('input',()=>{const raw=$('otherRate').value.trim().replace(',','.');const value=Number(raw);const valid=raw!==''&&Number.isFinite(value)&&value>=0&&value<=10;$('otherRate').setAttribute('aria-invalid',String(!valid));$('compareError').style.display=valid?'none':'block';if(valid){comparisonRate=value/100;renderCompare()}});
+$('otherRate').addEventListener('blur',()=>{$('otherRate').value=rateLabel.format(comparisonRate*100);$('otherRate').setAttribute('aria-invalid','false');$('compareError').style.display='none'});
+$('copy').addEventListener('click',()=>{const text=['Simulación de préstamo (COP)','Monto: '+money.format(current.capital),'Plazo: '+monthText(current.months),'Tasa: 0,7860% E.M.','Modalidad: '+(current.mode==='interest'?'Intereses mensuales y capital al final':'Cuotas fijas'),(current.mode==='interest'?'Intereses mensuales: ':'Cuota mensual: ')+money.format(current.monthly),'Último pago: '+money.format(current.last),'Intereses totales: '+money.format(current.interest),'Total a pagar: '+money.format(current.total),'Simulación informativa, sin cargos adicionales.'].join('\n');copyText(text,'Resumen copiado. Listo para compartir.')});
+$('share').addEventListener('click',()=>copyText(shareUrl(),'Enlace copiado con el monto, plazo y modalidad elegidos.'));
+$('showResults').addEventListener('click',()=>{$('summary').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('summary').focus({preventScroll:true})});
+if('IntersectionObserver'in window)new IntersectionObserver(entries=>{$('sticky').classList.toggle('hidden',entries[0].isIntersecting)},{threshold:.4}).observe($('summary'));
+const params=new URLSearchParams(location.search);
+const paramAmount=Number(params.get('monto')),paramMonths=Number(params.get('meses')),paramMode=params.get('pago');
+if(Number.isInteger(paramAmount)&&paramAmount>=MIN&&paramAmount<=MAX){selectedAmount=paramAmount;amount.value=String(paramAmount);amountInput.value=integer.format(paramAmount)}
+if(Number.isInteger(paramMonths)&&paramMonths>=1&&paramMonths<=36)term.value=String(paramMonths);
+if(paramMode==='cuotas'||paramMode==='intereses')document.querySelector('input[value="'+(paramMode==='cuotas'?'fixed':'interest')+'"]').checked=true;
 render();
 </script>
 </body>
